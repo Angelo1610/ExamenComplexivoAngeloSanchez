@@ -3,7 +3,8 @@
 Sistema de reservas de boletos de cine. El proyecto está dividido en 4 piezas independientes que
 se comunican entre sí: un frontend en React y tres microservicios (usuarios, películas y
 reservas). Cada uno vive en su propia carpeta y se levanta por separado con los comandos de su
-propio framework — **sin Docker, sin API Gateway**.
+propio framework — **sin API Gateway**. También se puede levantar todo junto con Docker Compose
+(ver [más abajo](#también-se-puede-levantar-con-docker)).
 
 ## Stack por servicio
 
@@ -157,6 +158,28 @@ Ojo: el `JWT_SECRET` tiene que ser exactamente el mismo (en base64) en los **tre
 — si no, los tokens no validan. El `INTERNAL_API_KEY` tiene que coincidir entre `peliculas-ms` y
 `reservas-ms`. Y nada de contraseñas ni secretos reales van al repo — cada `.env` se queda solo en
 tu máquina (usa `.env.example` como plantilla).
+
+## También se puede levantar con Docker
+
+Si tienes Docker y Docker Compose instalados, todo el stack (las 3 bases de datos + los 3
+microservicios + el frontend) se levanta con un solo comando, sin instalar Postgres/MySQL/Java/Node
+en tu máquina:
+
+```bash
+docker compose up --build
+```
+
+Queda disponible en las mismas URLs de siempre (`5173`, `8080`, `3000`, `3001`). Cada
+microservicio espera (`healthcheck`) a que sus dependencias estén realmente listas antes de
+arrancar, así que el primer `up` deja todo sembrado y funcionando sin pasos manuales. Los secretos
+compartidos (`JWT_SECRET`, `INTERNAL_API_KEY`, `QR_SIGNING_SECRET`) ya vienen con valores de
+desarrollo funcionando dentro de `docker-compose.yaml` — copia `.env.example` (raíz del repo) a
+`.env` solo si quieres sobreescribirlos.
+
+```bash
+docker compose down        # baja el stack, conserva los datos
+docker compose down -v     # baja el stack y borra también las bases de datos
+```
 
 ## Documentación de cada API (Swagger/OpenAPI)
 

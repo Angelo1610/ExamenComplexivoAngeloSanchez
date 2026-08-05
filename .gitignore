@@ -30,12 +30,6 @@ npm-debug.log*
 # Vite
 .vite/
 
-# Docker (no se sube al repo)
-docker-compose.yaml
-docker-compose.yml
-**/Dockerfile
-**/.dockerignore
-
 # Documentos del enunciado / no entregables
 1. EXAMEN SBD DAW SISTEMA RESERVAS CINES.docx.pdf
 docs/
