@@ -59,6 +59,10 @@ Al iniciar corre un seeder automático (`DataSeeder`) que deja creados estos usu
 - `juan.perez` / `Cliente123*` → rol cliente
 - `usuario.mixto` / `Mixto123*` → admin + cliente (útil para probar los dos roles sin cambiar de cuenta)
 
+Estas credenciales ya vienen **precargadas en el formulario de login** del frontend
+(`usuario.mixto` / `Mixto123*`), así que no hace falta escribirlas a mano para entrar y probar el
+sistema — solo hay que darle a "Ingresar".
+
 Al registrarse un cliente nuevo desde `/registro`, el sistema genera su `username`/contraseña y los
 "envía" por correo — con `MAIL_ENABLED=false` (default) las credenciales simplemente quedan en el
 log del servicio en vez de salir por SMTP real, así corre sin ninguna configuración de correo.
