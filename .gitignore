@@ -1,0 +1,41 @@
+# Node
+node_modules/
+dist/
+build/
+.npm/
+
+# Java / Maven
+backend/usuarios-ms/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Env files (real secrets) - keep only .env.example tracked
+.env
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Vite
+.vite/
+
+# Docker (no se sube al repo)
+docker-compose.yaml
+docker-compose.yml
+**/Dockerfile
+**/.dockerignore
+
+# Documentos del enunciado / no entregables
+1. EXAMEN SBD DAW SISTEMA RESERVAS CINES.docx.pdf
+docs/

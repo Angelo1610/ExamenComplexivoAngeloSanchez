@@ -1,0 +1,268 @@
+:root {
+  /* Marca MiCine: tinta casi negra de sala de cine + dorado de marquesina */
+  --cn-ink: #0d0b14;
+  --cn-ink-soft: #1a1625;
+  --cn-ink-border: rgba(255, 255, 255, 0.08);
+  --cn-gold: #e8b84b;
+  --cn-gold-dark: #a9791f;
+
+  /* Reemplaza la rampa "primary" de PrimeReact por la escala dorada de la marca */
+  --primary-50: #fdf7ea;
+  --primary-100: #faeac4;
+  --primary-200: #f2d68a;
+  --primary-300: #e9c05a;
+  --primary-400: #dfa93a;
+  --primary-500: #cf9424;
+  --primary-600: #a9791f;
+  --primary-700: #855e18;
+  --primary-800: #614512;
+  --primary-900: #3d2b0b;
+  /* Variable general usada por textos/íconos/bordes (.text-primary, etc.): un dorado con
+     suficiente contraste sobre blanco. El dorado vivo de la marca se reserva para fondos
+     sólidos (botones, insignias) donde ya se combina con texto en tinta oscura. */
+  --primary-color: #855e18;
+}
+
+/* Compat: esta versión de PrimeFlex genera sus utilidades (surface-*, text-color*, bg-primary,
+   text-red-500, etc.) contra los tokens nuevos de PrimeReact (--p-*) usando light-dark(), pero
+   el tema clásico "lara" que usa este proyecto sólo define las variables clásicas (--surface-*,
+   --primary-color, --red-500...). Sin este puente, esas utilidades quedan con var() sin resolver
+   y el navegador las descarta (fondo "transparent" en vez del color esperado). Alias 1:1 hacia
+   las variables clásicas para que ambos mundos coincidan. */
+:root {
+  --p-surface-0: var(--surface-0);
+  --p-surface-50: var(--surface-50);
+  --p-surface-100: var(--surface-100);
+  --p-surface-200: var(--surface-200);
+  --p-surface-300: var(--surface-300);
+  --p-surface-400: var(--surface-400);
+  --p-surface-500: var(--surface-500);
+  --p-surface-600: var(--surface-600);
+  --p-surface-700: var(--surface-700);
+  --p-surface-800: var(--surface-800);
+  --p-surface-900: var(--surface-900);
+  --p-surface-950: #030712;
+
+  /* La escala clásica --surface-* se invierte en el tema oscuro (pensada para utilidades de
+     TEXTO como .text-900, donde 900 = casi blanco). Pero .surface-card, .surface-hover,
+     .surface-border, etc. usan light-dark() y esperan que --p-surface-0..950 sea SIEMPRE una
+     escala de claro→oscuro sin invertir, sin importar el modo. Se sobrescribe toda la escala
+     --p-surface-* con tonos fijos (0-100 en el mismo gris que .solid-bg-white, para no tener
+     blanco puro) para que estas utilidades queden consistentes con el resto de tarjetas. */
+  --p-surface-0: #f3f4f6;
+  --p-surface-50: #f3f4f6;
+  --p-surface-100: #f3f4f6;
+  --p-surface-200: #e5e7eb;
+  --p-surface-300: #d1d5db;
+  --p-surface-400: #9ca3af;
+  --p-surface-500: #6b7280;
+  --p-surface-600: #4b5563;
+  --p-surface-700: #374151;
+  --p-surface-800: #1f2937;
+  --p-surface-900: #111827;
+  --p-surface-950: #030712;
+
+  --p-text-color: var(--text-color);
+  --p-text-muted-color: var(--text-color-secondary);
+  --p-content-border-radius: var(--border-radius);
+
+  --p-primary-color: var(--primary-color);
+  --p-primary-contrast-color: #ffffff;
+  --p-primary-50: var(--primary-50);
+  --p-primary-100: var(--primary-100);
+  --p-primary-200: var(--primary-200);
+  --p-primary-300: var(--primary-300);
+  --p-primary-400: var(--primary-400);
+  --p-primary-500: var(--primary-500);
+  --p-primary-600: var(--primary-600);
+  --p-primary-700: var(--primary-700);
+  --p-primary-800: var(--primary-800);
+  --p-primary-900: var(--primary-900);
+
+  --p-blue-50: var(--blue-50);
+  --p-blue-100: var(--blue-100);
+  --p-blue-200: var(--blue-200);
+  --p-blue-300: var(--blue-300);
+  --p-blue-400: var(--blue-400);
+  --p-blue-500: var(--blue-500);
+  --p-blue-600: var(--blue-600);
+  --p-blue-700: var(--blue-700);
+  --p-blue-800: var(--blue-800);
+  --p-blue-900: var(--blue-900);
+  --p-bluegray-50: var(--bluegray-50);
+  --p-bluegray-100: var(--bluegray-100);
+  --p-bluegray-200: var(--bluegray-200);
+  --p-bluegray-300: var(--bluegray-300);
+  --p-bluegray-400: var(--bluegray-400);
+  --p-bluegray-500: var(--bluegray-500);
+  --p-bluegray-600: var(--bluegray-600);
+  --p-bluegray-700: var(--bluegray-700);
+  --p-bluegray-800: var(--bluegray-800);
+  --p-bluegray-900: var(--bluegray-900);
+  --p-cyan-50: var(--cyan-50);
+  --p-cyan-100: var(--cyan-100);
+  --p-cyan-200: var(--cyan-200);
+  --p-cyan-300: var(--cyan-300);
+  --p-cyan-400: var(--cyan-400);
+  --p-cyan-500: var(--cyan-500);
+  --p-cyan-600: var(--cyan-600);
+  --p-cyan-700: var(--cyan-700);
+  --p-cyan-800: var(--cyan-800);
+  --p-cyan-900: var(--cyan-900);
+  --p-gray-50: var(--gray-50);
+  --p-gray-100: var(--gray-100);
+  --p-gray-200: var(--gray-200);
+  --p-gray-300: var(--gray-300);
+  --p-gray-400: var(--gray-400);
+  --p-gray-500: var(--gray-500);
+  --p-gray-600: var(--gray-600);
+  --p-gray-700: var(--gray-700);
+  --p-gray-800: var(--gray-800);
+  --p-gray-900: var(--gray-900);
+  --p-green-50: var(--green-50);
+  --p-green-100: var(--green-100);
+  --p-green-200: var(--green-200);
+  --p-green-300: var(--green-300);
+  --p-green-400: var(--green-400);
+  --p-green-500: var(--green-500);
+  --p-green-600: var(--green-600);
+  --p-green-700: var(--green-700);
+  --p-green-800: var(--green-800);
+  --p-green-900: var(--green-900);
+  --p-indigo-50: var(--indigo-50);
+  --p-indigo-100: var(--indigo-100);
+  --p-indigo-200: var(--indigo-200);
+  --p-indigo-300: var(--indigo-300);
+  --p-indigo-400: var(--indigo-400);
+  --p-indigo-500: var(--indigo-500);
+  --p-indigo-600: var(--indigo-600);
+  --p-indigo-700: var(--indigo-700);
+  --p-indigo-800: var(--indigo-800);
+  --p-indigo-900: var(--indigo-900);
+  --p-orange-50: var(--orange-50);
+  --p-orange-100: var(--orange-100);
+  --p-orange-200: var(--orange-200);
+  --p-orange-300: var(--orange-300);
+  --p-orange-400: var(--orange-400);
+  --p-orange-500: var(--orange-500);
+  --p-orange-600: var(--orange-600);
+  --p-orange-700: var(--orange-700);
+  --p-orange-800: var(--orange-800);
+  --p-orange-900: var(--orange-900);
+  --p-pink-50: var(--pink-50);
+  --p-pink-100: var(--pink-100);
+  --p-pink-200: var(--pink-200);
+  --p-pink-300: var(--pink-300);
+  --p-pink-400: var(--pink-400);
+  --p-pink-500: var(--pink-500);
+  --p-pink-600: var(--pink-600);
+  --p-pink-700: var(--pink-700);
+  --p-pink-800: var(--pink-800);
+  --p-pink-900: var(--pink-900);
+  --p-purple-50: var(--purple-50);
+  --p-purple-100: var(--purple-100);
+  --p-purple-200: var(--purple-200);
+  --p-purple-300: var(--purple-300);
+  --p-purple-400: var(--purple-400);
+  --p-purple-500: var(--purple-500);
+  --p-purple-600: var(--purple-600);
+  --p-purple-700: var(--purple-700);
+  --p-purple-800: var(--purple-800);
+  --p-purple-900: var(--purple-900);
+  --p-red-50: var(--red-50);
+  --p-red-100: var(--red-100);
+  --p-red-200: var(--red-200);
+  --p-red-300: var(--red-300);
+  --p-red-400: var(--red-400);
+  --p-red-500: var(--red-500);
+  --p-red-600: var(--red-600);
+  --p-red-700: var(--red-700);
+  --p-red-800: var(--red-800);
+  --p-red-900: var(--red-900);
+  --p-teal-50: var(--teal-50);
+  --p-teal-100: var(--teal-100);
+  --p-teal-200: var(--teal-200);
+  --p-teal-300: var(--teal-300);
+  --p-teal-400: var(--teal-400);
+  --p-teal-500: var(--teal-500);
+  --p-teal-600: var(--teal-600);
+  --p-teal-700: var(--teal-700);
+  --p-teal-800: var(--teal-800);
+  --p-teal-900: var(--teal-900);
+  --p-yellow-50: var(--yellow-50);
+  --p-yellow-100: var(--yellow-100);
+  --p-yellow-200: var(--yellow-200);
+  --p-yellow-300: var(--yellow-300);
+  --p-yellow-400: var(--yellow-400);
+  --p-yellow-500: var(--yellow-500);
+  --p-yellow-600: var(--yellow-600);
+  --p-yellow-700: var(--yellow-700);
+  --p-yellow-800: var(--yellow-800);
+  --p-yellow-900: var(--yellow-900);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-b);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar con un look más premium */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: var(--surface-ground);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--surface-d);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-color);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+/* Fondo oscuro de marca para las pantallas previas al login */
+.animated-lines-bg {
+  background-color: var(--cn-ink);
+  background-image: linear-gradient(0deg, transparent 24%, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.05) 26%, transparent 27%, transparent 74%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.05) 76%, transparent 77%, transparent),
+                    linear-gradient(90deg, transparent 24%, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.05) 26%, transparent 27%, transparent 74%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.05) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+  animation: moveLines 5s linear infinite;
+}
+
+@keyframes moveLines {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 50px 50px;
+  }
+}
+
+/* Password de PrimeReact a ancho completo */
+.p-password, .p-password-input {
+  width: 100% !important;
+}
+
+/* Fondos sólidos forzados (tarjetas "boleto") */
+.solid-bg-white {
+  background-color: #f3f4f6 !important;
+  opacity: 1 !important;
+}
+
+/* Motivo de boleto de cine: borde punteado tipo talón perforado */
+.ticket-stub-divider {
+  border-top: 2px dashed var(--surface-300);
+  position: relative;
+}
